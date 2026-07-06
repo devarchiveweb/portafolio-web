@@ -3,301 +3,383 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SS Luxury Jewelry — Joyería de Oro y Plata</title>
-  <meta name="description" content="SS Luxury Jewelry - joyería fina en oro y plata para hombre y mujer.">
-  <meta name="keywords" content="joyería, oro, plata, lujo, México, diseños exclusivos">
+  <title>SS Luxury Jewelry | Joyería fina en oro y plata</title>
+  <meta name="description" content="SS Luxury Jewelry: joyería fina en oro, plata 925, relojes, kits y piezas personalizadas. Cotiza por WhatsApp y recibe atención personalizada.">
+  <meta name="keywords" content="joyería fina, oro 14k, oro 18k, plata 925, relojes, anillos, cadenas, aretes, joyería en México">
+  <meta name="author" content="SS Luxury Jewelry">
+  <meta property="og:title" content="SS Luxury Jewelry | Joyería fina en oro y plata">
+  <meta property="og:description" content="Piezas elegantes, materiales certificados y atención personalizada para momentos especiales.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/LOGOTIPO.png">
+  <meta name="theme-color" content="#ffffff">
 
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Goudy+Bookletter+1911&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
+  <a class="skip-link" href="#productos">Saltar al catálogo</a>
+
+  <header class="site-header" id="inicio">
     <div class="container nav">
-      <div class="brand">SS Luxury Jewelry</div>
-      <nav>
-        <ul>
-          <li><a href="#productos">Diseños</a></li>
-          <li><a href="#galeria">Galería</a></li>
-          <li><a href="#about">Historia</a></li>
-          <li><a href="#contact">Contacto</a> <i class="fas fa-shopping-cart cart-icon"></i></li>
-        </ul>
-        <div class="cart-panel" id="cartPanel">
-          <ul class="cart-items"></ul>
-          <div class="cart-total">Total: 0 MXN</div>
-        </div>
+      <a class="brand brand-word-logo" href="#inicio" aria-label="Ir al inicio de SS Luxury Jewelry">
+        <span class="brand-word-logo-text">SS Luxury Jewelry</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-controls="mainNav" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+        <a href="#colecciones">Colecciones</a>
+        <a href="#productos">Catálogo</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#historia">Historia</a>
+        <a href="#pago">Pago seguro</a>
+        <a href="#contacto">Contacto</a>
       </nav>
+
+      <button class="cart-button" id="cartButton" type="button" aria-label="Abrir carrito de cotización" aria-expanded="false">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span id="cartCount">0</span>
+      </button>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <video class="hero-video" src="assets/video_letras_piedra_plata.mp4" autoplay muted loop aria-label="Presentación del logotipo SS Luxury Jewelry"></video>
-      <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <div class="hero-left">
-          <h1>Joyería Exclusiva en Oro y Plata</h1>
-          <p>Diseños exclusivos, materiales certificados y atención personalizada. Descubre piezas únicas.</p>
-          <div class="hero-actions">
-            <a class="cta" href="#productos">Ver colecciones</a>
-            <a class="btn" href="#contact">Cotizar</a>
-          </div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de cotización" aria-hidden="true">
+    <div class="cart-head">
+      <div>
+        <p class="eyebrow">Tu selección</p>
+        <h2>Carrito de cotización</h2>
+      </div>
+      <button class="icon-button" id="closeCart" type="button" aria-label="Cerrar carrito">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-summary">
+      <div class="summary-row">
+        <span>Total estimado</span>
+        <strong id="cartTotal">$0 MXN</strong>
+      </div>
+      <p>El precio puede variar según talla, kilataje, peso, piedra o personalización. Después de confirmar tu cotización, podemos enviarte un link de pago seguro.</p>
+      <a class="primary-button full" id="quoteCart" href="#contacto">Solicitar cotización y link de pago</a>
+    </div>
+  </aside>
+  <div class="cart-backdrop" id="cartBackdrop"></div>
 
-          <div class="features">
-            <div class="card">
-              <h4>Materiales certificados</h4>
-              <p>Oro 14K/18K y Plata 925 con garantía.</p>
-            </div>
-            <div class="card">
-              <h4>Envíos seguros</h4>
-              <p>Envío asegurado a todo México.</p>
-            </div>
-            <div class="card">
-              <h4>Atención personalizada</h4>
-              <p>Diseños a medida.</p>
-            </div>
+  <main>
+    <section class="hero hero-horizontal hero-editorial">
+      <figure class="container hero-banner-frame hero-banner-lead">
+        <img src="assets/Modelos/Modelo1_horizontal.png" alt="Modelo usando joyería de oro SS Luxury Jewelry en formato horizontal">
+        <figcaption class="hero-overlay hero-overlay-bottom">
+          <p class="eyebrow brand-eyebrow"><span class="luxury-wordmark-inline">SS Luxury Jewelry</span></p>
+          <h1>Elegancia que habla por ti.</h1>
+          <p class="hero-overlay-copy">Momentos especiales, piezas memorables y una selección diseñada para resaltar tu estilo con elegancia.</p>
+          <div class="hero-overlay-meta" aria-label="Beneficios principales dentro de la imagen">
+            <span>Oro 10K / 14K / 18K</span>
+            <span>Plata 925</span>
+            <span>Pago seguro</span>
+            <span>Envío a todo México</span>
           </div>
+          <div class="hero-actions hero-actions-overlay">
+            <a class="primary-button" href="#productos">Ver catálogo</a>
+            <a class="secondary-button" href="#contacto">Cotizar pieza especial</a>
+          </div>
+        </figcaption>
+      </figure>
+
+      <div class="container trust-strip" aria-label="Beneficios principales">
+        <div><strong>Oro 10K/14K/18K</strong><span>Opciones a medida</span></div>
+        <div><strong>Plata 925</strong><span>Acabados elegantes</span></div>
+        <div><strong>Pago seguro</strong><span>Link tras cotizar</span></div>
+        <div><strong>Envío seguro</strong><span>A todo México</span></div>
+      </div>
+    </section>
+
+    <section class="editorial-section" id="lookbook">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Lookbook SS</p>
+          <h2>Modelos y piezas combinadas como una revista de lujo.</h2>
+          <p>Una distribución editorial en blanco, oro y plata: imágenes grandes para impacto visual y productos cerca para llevar al cliente al catálogo.</p>
+        </div>
+
+        <div class="editorial-grid editorial-grid-expanded">
+          <article class="editorial-card wide main-editorial">
+            <img src="assets/Modelos/Modelo1_horizontal.png" alt="Modelo con joyería de oro en terraza elegante">
+            <div class="editorial-caption"><span>Oro</span><h3>Elegancia dorada</h3></div>
+          </article>
+
+          <article class="editorial-card product-tile">
+            <img src="assets/relojs/reloj_redondo_oro_ss_luxury_jewelry.png" alt="Reloj redondo de oro SS Luxury Jewelry">
+            <div class="editorial-caption light"><span>Relojes</span><h3><span class="luxury-wordmark-inline">SS Luxury Jewelry</span></h3></div>
+          </article>
+
+          <article class="editorial-card tall">
+            <img src="assets/Modelos/Modelo6_vertical.png" alt="Modelo con joyería de plata en interior elegante">
+            <div class="editorial-caption"><span>Plata</span><h3>Brillo sutil</h3></div>
+          </article>
+
+          <article class="editorial-card product-tile">
+            <img src="assets/kits_completos/kit_mujer_oro_collar_pulsera_aretes_reloj_anillo_diamantes.png" alt="Kit de mujer en oro con reloj, cadena, aretes y anillo">
+            <div class="editorial-caption light"><span>Kits</span><h3>Listos para regalar</h3></div>
+          </article>
+
+          <article class="editorial-card product-tile">
+            <img src="assets/anillos/anillo_de_compromiso_dorado_con_diamante.png" alt="Anillo de compromiso dorado con diamante">
+            <div class="editorial-caption light"><span>Anillos</span><h3>Compromiso</h3></div>
+          </article>
+
+          <article class="editorial-card wide">
+            <img src="assets/Modelos/Modelo2_horizontal.png" alt="Modelo con joyería de plata junto a una ventana">
+            <div class="editorial-caption"><span>Editorial</span><h3>Presencia sofisticada</h3></div>
+          </article>
+
+          <article class="editorial-card">
+            <img src="assets/Modelos/Modelo7_vertical.png" alt="Modelo con accesorios dorados en patio elegante">
+            <div class="editorial-caption"><span>Modelo</span><h3>Estilo oro</h3></div>
+          </article>
+
+          <article class="editorial-card product-tile">
+            <img src="assets/aretes/pendientes_de_oro_con_diamantes.png" alt="Pendientes de oro con diamantes">
+            <div class="editorial-caption light"><span>Aretes</span><h3>Brillo fino</h3></div>
+          </article>
+
+          <article class="editorial-card product-tile">
+            <img src="assets/kits_completos/kit_mujer_plata_collar_aretes_anillo_reloj.png" alt="Kit de mujer en plata con reloj, collar, aretes y anillo">
+            <div class="editorial-caption light"><span>Kit plata</span><h3>Look completo</h3></div>
+          </article>
+
+          <article class="editorial-card">
+            <img src="assets/Modelos/Modelo8_vertical.png" alt="Modelo con joyería de plata en salón clásico">
+            <div class="editorial-caption"><span>Plata</span><h3>Luz elegante</h3></div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="productos" class="products">
-      <h2>Diseños Exclusivos</h2>
-      <div class="grid">
-        <article class="product">
-          <div class="prod-img" style="background-image:url('assets/anillos_boda_oro.jpeg')" alt="Anillos de boda en oro"></div>
-          <div class="prod-body">
-            <h3>Anillos de boda en oro</h3>
-            <div class="price">$4,200 MXN</div>
-            <div class="prod-actions">
-              <a class="btn" href="#contact">Cotizar</a>
-              <button class="btn add-to-cart" data-product="Anillos boda oro">Agregar</button>
-            </div>
-          </div>
+    <section class="collections-section" id="colecciones">
+      <div class="container">
+        <div class="section-heading left">
+          <p class="eyebrow">Colecciones destacadas</p>
+          <h2>Compra por intención, material o estilo.</h2>
+          <p>Organizamos las piezas para que el cliente encuentre rápido regalos, compromiso, boda, relojes, kits y accesorios personalizados.</p>
+        </div>
+
+        <div class="collection-grid clean-grid">
+          <a class="collection-card" href="#productos" data-shortcut="anillos">
+            <img src="assets/anillos/anillos_oro_boda_premium.png" alt="Anillos de boda premium en oro">
+            <div><span>Anillos</span><h3>Compromiso y boda</h3><p>Oro, plata, diamantes y argollas.</p></div>
+          </a>
+          <a class="collection-card" href="#productos" data-shortcut="relojes">
+            <img src="assets/relojs/reloj_rectangular_oro_ss_luxury_jewelry.png" alt="Reloj rectangular de oro SS Luxury Jewelry">
+            <div><span>Relojes</span><h3>Oro y plata</h3><p>Con branding SS Luxury Jewelry.</p></div>
+          </a>
+          <a class="collection-card" href="#productos" data-shortcut="kits">
+            <img src="assets/kits_completos/kit_mujer_plata_collar_aretes_anillo_reloj.png" alt="Kit completo de mujer en plata">
+            <div><span>Kits</span><h3>Conjunto completo</h3><p>Collar, reloj, aretes y anillo.</p></div>
+          </a>
+          <a class="collection-card" href="#productos" data-shortcut="aretes">
+            <img src="assets/aretes/pendientes_de_oro_con_diamantes.png" alt="Pendientes de oro con diamantes">
+            <div><span>Aretes</span><h3>Pendientes y arracadas</h3><p>Diseños discretos o llamativos.</p></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="products-section" id="productos">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Catálogo</p>
+          <h2>Diseños exclusivos</h2>
+          <p>Explora la colección completa y agrega tus piezas favoritas al carrito para solicitar una cotización.</p>
+        </div>
+
+        <div class="catalog-toolbar" aria-label="Filtros de catálogo">
+          <button class="filter-button active" type="button" data-filter="todos">Todos</button>
+          <button class="filter-button" type="button" data-filter="oro">Oro</button>
+          <button class="filter-button" type="button" data-filter="plata">Plata</button>
+          <button class="filter-button" type="button" data-filter="anillos">Anillos</button>
+          <button class="filter-button" type="button" data-filter="boda">Boda</button>
+          <button class="filter-button" type="button" data-filter="compromiso">Compromiso</button>
+          <button class="filter-button" type="button" data-filter="relojes">Relojes</button>
+          <button class="filter-button" type="button" data-filter="kits">Kits</button>
+          <button class="filter-button" type="button" data-filter="aretes">Aretes</button>
+          <button class="filter-button" type="button" data-filter="cadenas">Cadenas</button>
+          <button class="filter-button" type="button" data-filter="collares">Collares</button>
+          <button class="filter-button" type="button" data-filter="pulseras">Pulseras</button>
+          <button class="filter-button" type="button" data-filter="esclavas">Esclavas</button>
+          <button class="filter-button" type="button" data-filter="gargantillas">Gargantillas</button>
+          <button class="filter-button" type="button" data-filter="mancuernas">Mancuernas</button>
+          <button class="filter-button" type="button" data-filter="kids">Kids</button>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section class="experience container" id="experiencia">
+      <div class="section-heading left">
+        <p class="eyebrow">Experiencia SS</p>
+        <h2>Detalles que transmiten confianza antes de comprar.</h2>
+      </div>
+      <div class="benefit-grid">
+        <article class="benefit-card">
+          <i class="fa-solid fa-certificate"></i>
+          <h3>Materiales certificados</h3>
+          <p>Oro 10K/14K/18K, oro blanco y plata 925 según disponibilidad de la pieza.</p>
         </article>
-
-        <article class="product">
-          <div class="prod-img" style="background-image:url('assets/anillos_boda_plata.jpeg')" alt="Anillos de boda en plata"></div>
-          <div class="prod-body">
-            <h3>Anillos de boda en plata</h3>
-            <div class="price">$1,350 MXN</div>
-            <div class="prod-actions">
-              <a class="btn" href="#contact">Cotizar</a>
-              <button class="btn add-to-cart" data-product="Anillos boda plata">Agregar</button>
-            </div>
-          </div>
+        <article class="benefit-card">
+          <i class="fa-solid fa-gem"></i>
+          <h3>Personalización</h3>
+          <p>Piezas con inicial, grabado, dijes, esclavas y selección de piedra.</p>
         </article>
-
-        <article class="product">
-          <div class="prod-img" style="background-image:url('assets/aretes_plata_con_diamante.jpeg')" alt="Aretes de plata con diamante"></div>
-          <div class="prod-body">
-            <h3>Aretes de plata con diamante</h3>
-            <div class="price">$6,800 MXN</div>
-            <div class="prod-actions">
-              <a class="btn" href="#contact">Cotizar</a>
-              <button class="btn add-to-cart" data-product="Aretes plata diamante">Agregar</button>
-            </div>
-          </div>
+        <article class="benefit-card">
+          <i class="fa-solid fa-truck-fast"></i>
+          <h3>Entrega segura</h3>
+          <p>Empaque elegante, seguimiento y atención posterior para cada pedido.</p>
         </article>
-
-        <article class="product">
-          <div class="prod-img" style="background-image:url('assets/cadena_oro_mujer.jpeg')" alt="Cadena de oro para mujer"></div>
-          <div class="prod-body">
-            <h3>Cadena de oro para mujer</h3>
-            <div class="price">$5,200 MXN</div>
-            <div class="prod-actions">
-              <a class="btn" href="#contact">Cotizar</a>
-              <button class="btn add-to-cart" data-product="Cadena oro mujer">Agregar</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="product">
-          <div class="prod-img" style="background-image:url('assets/cadena_oro_hombre.jpeg')" alt="Cadena de oro para hombre"></div>
-          <div class="prod-body">
-            <h3>Cadena de oro para hombre</h3>
-            <div class="price">$7,500 MXN</div>
-            <div class="prod-actions">
-              <a class="btn" href="#contact">Cotizar</a>
-              <button class="btn add-to-cart" data-product="Cadena oro hombre">Agregar</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="product">
-          <div class="prod-img" style="background-image:url('assets/kit_plata.jpeg')" alt="Kit de plata"></div>
-          <div class="prod-body">
-            <h3>Kit de plata</h3>
-            <div class="price">$2,800 MXN</div>
-            <div class="prod-actions">
-              <a class="btn" href="#contact">Cotizar</a>
-              <button class="btn add-to-cart" data-product="Kit plata">Agregar</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="product">
-          <div class="prod-img" style="background-image:url('assets/anillo_mariposa.png')" alt="Anillo mariposa"></div>
-          <div class="prod-body">
-            <h3>Anillo mariposa</h3>
-            <div class="price">$3,500 MXN</div>
-            <div class="prod-actions">
-              <a class="btn" href="#contact">Cotizar</a>
-              <button class="btn add-to-cart" data-product="Anillo mariposa">Agregar</button>
-            </div>
-          </div>
-        </article>
-
-
-        <article class="product">
-          <div class="prod-img" style="background-image:url('assets/cadena_plata_hombre.png')" alt="Cadena Plata"></div>
-          <div class="prod-body">
-            <h3>Cadena Plata</h3>
-            <div class="price">$1,999 MXN</div>
-            <div class="prod-actions">
-              <a class="btn" href="#contact">Cotizar</a>
-              <button class="btn add-to-cart" data-product="Cadena Plata">Agregar</button>
-            </div>
-          </div>
-        </article>
-
-
-
-        <article class="product">
-          <div class="prod-img" style="background-image:url('assets/anillo_oro_diamante rosa.png')" alt="Anillo de oro con diamante rosa"></div>
-          <div class="prod-body">
-            <h3>Anillo de oro con diamante rosa</h3>
-            <div class="price">$8,900 MXN</div>
-            <div class="prod-actions">
-              <a class="btn" href="#contact">Cotizar</a>
-              <button class="btn add-to-cart" data-product="Anillo oro diamante rosa">Agregar</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="product">
-          <div class="prod-img" style="background-image:url('assets/aretes_oro.png')" alt="Aretes de oro"></div>
-          <div class="prod-body">
-            <h3>Aretes de oro</h3>
-            <div class="price">$5,600 MXN</div>
-            <div class="prod-actions">
-              <a class="btn" href="#contact">Cotizar</a>
-              <button class="btn add-to-cart" data-product="Aretes oro">Agregar</button>
-            </div>
-          </div>
-        </article>
-
-                <article class="product">
-          <div class="prod-img" style="background-image:url('assets/anillo_plata_con_piedras.png')" alt="Anillo Plata"></div>
-          <div class="prod-body">
-            <h3>Anillo Plata</h3>
-            <div class="price">$1,500 MXN</div>
-            <div class="prod-actions">
-              <a class="btn" href="#contact">Cotizar</a>
-              <button class="btn add-to-cart" data-product="Anillo Plata">Agregar</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="product">
-          <div class="prod-img" style="background-image:url('assets/brazalete_oro_mujer.png')" alt="Brazalete de oro para mujer"></div>
-          <div class="prod-body">
-            <h3>Brazalete de oro para mujer</h3>
-            <div class="price">$6,300 MXN</div>
-            <div class="prod-actions">
-              <a class="btn" href="#contact">Cotizar</a>
-              <button class="btn add-to-cart" data-product="Brazalete oro mujer">Agregar</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="product">
-          <div class="prod-img" style="background-image:url('assets/cadena_oro_unisex.png')" alt="Cadena de oro unisex"></div>
-          <div class="prod-body">
-            <h3>Cadena de oro unisex</h3>
-            <div class="price">$6,800 MXN</div>
-            <div class="prod-actions">
-              <a class="btn" href="#contact">Cotizar</a>
-              <button class="btn add-to-cart" data-product="Cadena oro unisex">Agregar</button>
-            </div>
-          </div>
-        </article>
-
-
-                <article class="product">
-          <div class="prod-img" style="background-image:url('assets/anillo_oro_hombre.png')" alt="Anillo Oro"></div>
-          <div class="prod-body">
-            <h3>Anillo Oro</h3>
-            <div class="price">$2,550 MXN</div>
-            <div class="prod-actions">
-              <a class="btn" href="#contact">Cotizar</a>
-              <button class="btn add-to-cart" data-product="Anillo Oro">Agregar</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="product">
-          <div class="prod-img" style="background-image:url('assets/cadena_plata con diamante.png')" alt="Cadena de plata con diamante"></div>
-          <div class="prod-body">
-            <h3>Cadena de plata con diamante</h3>
-            <div class="price">$4,900 MXN</div>
-            <div class="prod-actions">
-              <a class="btn" href="#contact">Cotizar</a>
-              <button class="btn add-to-cart" data-product="Cadena plata diamante">Agregar</button>
-            </div>
-          </div>
+        <article class="benefit-card">
+          <i class="fa-solid fa-comments"></i>
+          <h3>Venta por WhatsApp</h3>
+          <p>El carrito envía la selección completa para cotizar sin perder información.</p>
         </article>
       </div>
     </section>
 
-    
-
-    <section id="galeria" class="products">
-      <h2>Galería de Piezas</h2>
-      <div class="grid">
-        <img src="assets/anillos_boda_oro.jpeg" alt="Anillos de boda en oro" class="gallery-img">
-        <img src="assets/anillos_boda_plata.jpeg" alt="Anillos de boda en plata" class="gallery-img">
-        <img src="assets/aretes_plata_con_diamante.jpeg" alt="Aretes de plata con diamante" class="gallery-img">
-        <img src="assets/cadena_oro_mujer.jpeg" alt="Cadena de oro para mujer" class="gallery-img">
-      </div>
-    </section>
-
-    <section id="about">
-      <h2>Conoce Nuestra Historia</h2>
-      <div class="split">
-        <div class="about">
-          <p><strong>SS Luxury Jewelry</strong> nació en 2023, impulsada por una pasión por el diseño joyero. Creamos piezas únicas que combinan elegancia y tradición, inspirando a quienes buscan exclusividad.</p>
-          <ul>
-            <li>Diseños originales</li>
-            <li>Garantía certificada</li>
-            <li>Personalización</li>
+    <section class="payment-section" id="pago">
+      <div class="container payment-wrap">
+        <div class="payment-copy">
+          <p class="eyebrow">Pago seguro</p>
+          <h2>Cotiza primero y paga con tarjeta cuando confirmes tu pieza.</h2>
+          <p>Para proteger tu compra, no pedimos datos bancarios dentro de la página. Cuando confirmemos disponibilidad, talla, material y precio final, te enviaremos un link de pago seguro para tarjeta de crédito, débito, transferencia, anticipo o pago total.</p>
+          <ul class="check-list">
+            <li>Link de pago personalizado después de confirmar la cotización.</li>
+            <li>Opción de anticipo o pago total según el pedido.</li>
+            <li>Ideal para piezas personalizadas, iniciales, dijes, anillos y esclavas.</li>
           </ul>
         </div>
-        <div id="contact" class="contact">
-          <h3>Habla con Nosotros</h3>
-          <form id="contactForm">
-            <input type="text" name="name" placeholder="Nombre completo" required aria-label="Nombre completo">
-            <input type="email" name="email" placeholder="Correo electrónico" required aria-label="Correo electrónico">
-            <input type="text" name="producto" placeholder="Producto de interés" aria-label="Producto de interés">
-            <textarea name="message" rows="4" placeholder="Mensaje" aria-label="Mensaje"></textarea>
-            <button type="submit" class="submit">Enviar</button>
-          </form>
-          <p class="small">WhatsApp: <a href="https://wa.me/4771915352">477 191 5352</a> | Correo: <a href="mailto:sarahiluxuryjewelry@gmail.com">sarahiluxuryjewelry@gmail.com</a><br>Horario: 10:00 AM - 6:00 PM</p>
+        <div class="payment-card">
+          <i class="fa-solid fa-shield-halved"></i>
+          <h3>Compra acompañada</h3>
+          <p>Primero revisamos tu selección por WhatsApp y después te compartimos el método de pago más adecuado.</p>
+          <a class="primary-button full" href="#contacto">Solicitar link de pago</a>
+          <span class="payment-note"><i class="fa-brands fa-cc-visa"></i> <i class="fa-brands fa-cc-mastercard"></i> Crédito · Débito · Transferencia</span>
         </div>
       </div>
     </section>
 
-    <footer>
-      <div class="footer-content">
-        <div class="small">© SS Luxury Jewelry • Todos los derechos reservados</div>
-        <div class="small">Hecho por Sarahi Silva</div>
+    <section class="story" id="historia">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Nuestra historia</p>
+          <h2><span class="luxury-wordmark-heading">SS Luxury Jewelry</span></h2>
+          <p><strong class="luxury-wordmark-inline">SS Luxury Jewelry</strong> nació con la idea de crear piezas elegantes, accesibles y memorables. Cada joya busca transmitir seguridad, estilo y un detalle especial para quien la usa.</p>
+          <ul class="check-list">
+            <li>Diseños originales y seleccionados.</li>
+            <li>Opciones para ella, para él y piezas unisex.</li>
+            <li>Cotización personalizada según presupuesto.</li>
+          </ul>
+        </div>
+        <div class="testimonial-card">
+          <i class="fa-solid fa-quote-left"></i>
+          <p>“La joyería no solo complementa un estilo; también representa momentos, personas y recuerdos.”</p>
+          <span class="luxury-wordmark-inline">SS Luxury Jewelry</span>
+        </div>
       </div>
-    </footer>
+    </section>
+
+    <section class="story-image-banner container" aria-label="Imagen editorial SS Luxury Jewelry">
+      <img src="assets/Modelos/Modelo2_horizontal.png" alt="Modelo horizontal usando joyería SS Luxury Jewelry">
+      <div class="story-image-copy compact-glass">
+        <p class="eyebrow brand-eyebrow"><span class="luxury-wordmark-inline">SS Luxury Jewelry</span></p>
+        <h2>Lujo que permanece.</h2>
+        <p>Luxury es tu mejor opción para regalar, celebrar y destacar con piezas refinadas, atención personalizada y una presencia que deja huella.</p>
+      </div>
+    </section>
+
+    <section class="faq-contact container" id="contacto">
+      <div class="faq">
+        <p class="eyebrow">Preguntas frecuentes</p>
+        <h2>Antes de cotizar</h2>
+        <details open>
+          <summary>¿Los precios son finales?</summary>
+          <p>Son precios estimados. Pueden cambiar según talla, material, peso, piedra o personalización.</p>
+        </details>
+        <details>
+          <summary>¿Puedo pedir una pieza personalizada?</summary>
+          <p>Sí. Puedes mandar referencia, talla, material deseado y presupuesto aproximado.</p>
+        </details>
+        <details>
+          <summary>¿Cómo se realiza la compra?</summary>
+          <p>La cotización se atiende por WhatsApp. Después se confirma disponibilidad, precio y forma de entrega.</p>
+        </details>
+        <details>
+          <summary>¿Aceptan tarjeta de crédito o débito?</summary>
+          <p>Sí. Después de confirmar tu cotización, podemos enviarte un link de pago seguro para tarjeta de crédito, débito, anticipo o pago total.</p>
+        </details>
+      </div>
+
+      <div class="contact-card">
+        <p class="eyebrow">Contacto</p>
+        <h2>Solicita tu cotización</h2>
+        <form id="contactForm" novalidate>
+          <label>
+            Nombre completo
+            <input type="text" name="name" placeholder="Ej. Sarahí Silva" autocomplete="name" required>
+          </label>
+          <label>
+            Correo electrónico
+            <input type="email" name="email" placeholder="correo@ejemplo.com" autocomplete="email" required>
+          </label>
+          <label>
+            Producto de interés
+            <input type="text" name="producto" id="productoInteres" placeholder="Ej. Reloj redondo de oro SS Luxury Jewelry">
+          </label>
+          <label>
+            Mensaje
+            <textarea name="message" rows="4" placeholder="Cuéntanos qué material, talla o presupuesto tienes en mente."></textarea>
+          </label>
+          <button class="primary-button full" type="submit">Enviar por WhatsApp y solicitar link de pago</button>
+          <p class="form-status" id="formStatus" role="alert"></p>
+        </form>
+        <p class="payment-mini"><i class="fa-solid fa-lock"></i> No capturamos datos bancarios en esta página. El pago se realiza mediante link seguro después de confirmar la cotización.</p>
+        <div class="contact-meta">
+          <a href="https://wa.me/524771915352" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> 477 191 5352</a>
+          <a href="mailto:sarahiluxuryjewelry@gmail.com"><i class="fa-solid fa-envelope"></i> sarahiluxuryjewelry@gmail.com</a>
+          <span><i class="fa-regular fa-clock"></i> Lunes a sábado · 10:00 AM - 6:00 PM</span>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <a href="https://wa.me/4771915352?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20joyer%C3%ADa" class="whatsapp-btn" target="_blank" rel="noopener noreferrer">
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div>
+        <a class="brand footer-brand brand-word-logo footer-word-logo" href="#inicio" aria-label="Ir al inicio de SS Luxury Jewelry">
+          <span class="brand-word-logo-text">SS Luxury Jewelry</span>
+        </a>
+        <p>Joyería fina en oro y plata para momentos especiales.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#productos">Catálogo</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#historia">Historia</a>
+        <a href="#pago">Pago seguro</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <p class="small">© <span id="year"></span> <span class="luxury-wordmark-inline">SS Luxury Jewelry</span>. Desarrollo web por Sarahi Silva.</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/524771915352?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20joyer%C3%ADa" class="whatsapp-btn" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
     <i class="fab fa-whatsapp"></i>
   </a>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js" defer></script>
 </body>
